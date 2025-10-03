@@ -1,6 +1,8 @@
 package com.pluralsight;
 
 public class NeighborhoodLibrary {
+    private static Book[] allBooks = new Book[50];
+
     public static void main(String[] args) {
 /* Planning:
 Requirements:
