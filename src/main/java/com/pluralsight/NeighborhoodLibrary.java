@@ -8,27 +8,26 @@ public class NeighborhoodLibrary {
     long numOfBooks = 20;
 
     public static void main(String[] args) {
-        allBooks[0] = new Book(1, "978-0000000001", "To Kill a Mockingbird",);
-        allBooks[1] = new Book(2, "978-0000000002", "1984",);
-        allBooks[2] = new Book(3, "978-0000000003", "The Great Gatsby",);
-        allBooks[3] = new Book(4, "978-0000000004", "Pride and Prejudice",);
-        allBooks[4] = new Book(5, "978-0000000005", "The Catcher in the Rye",);
-        allBooks[5] = new Book(6, "978-0000000006", "Moby-Dick",);
-        allBooks[6] = new Book();
-        allBooks[7] = new Book();
-        allBooks[8] = new Book();
-        allBooks[9] = new Book();
-        allBooks[10] = new Book();
-        allBooks[11] = new Book();
-        allBooks[12] = new Book();
-        allBooks[13] = new Book();
-        allBooks[14] = new Book();
-        allBooks[15] = new Book();
-        allBooks[16] = new Book();
-        allBooks[17] = new Book();
-        allBooks[18] = new Book();
-        allBooks[19] = new Book();
-        allBooks[20] = new Book();
+        allBooks[0] = new Book(1, "978-0000000001", "To Kill a Mockingbird");
+        allBooks[1] = new Book(2, "978-0000000002", "1984");
+        allBooks[2] = new Book(3, "978-0000000003", "The Great Gatsby");
+        allBooks[3] = new Book(4, "978-0000000004", "Pride and Prejudice");
+        allBooks[4] = new Book(5, "978-0000000005", "The Catcher in the Rye");
+        allBooks[5] = new Book(6, "978-0000000006", "Moby-Dick");
+        allBooks[6] = new Book(7, "978-0000000007", "The Hobbit");
+        allBooks[7] = new Book(8, "978-0000000008", "Fahrenheit 451");
+        allBooks[8] = new Book(9, "978-0000000009", "Jane Eyre");
+        allBooks[9] = new Book(10, "978-0000000010", "Brave New World");
+        allBooks[10] = new Book(11, "978-0000000011", "The Lord of the Rings");
+        allBooks[11] = new Book(12, "978-0000000012", "Wuthering Heights");
+        allBooks[12] = new Book(13, "978-0000000013", "Crime and Punishment");
+        allBooks[13] = new Book(14, "978-0000000014", "The Odyssey");
+        allBooks[14] = new Book(15, "978-0000000015", "War and Peace");
+        allBooks[15] = new Book(16, "978-0000000016", "Animal Farm");
+        allBooks[16] = new Book(17, "978-0000000017", "Les Misérables");
+        allBooks[17] = new Book( 18, "978-0000000018", "Dracula");
+        allBooks[18] = new Book(19, "978-0000000019", "The Iliad");
+        allBooks[19] = new Book(20, "978-0000000020", "The Picture of Dorian Gray");
 
 /* Planning:
 Requirements:
@@ -65,29 +64,5 @@ Requirements:
 
     3. Exit - closes out of the application
  */
-
-        /* Neighborhood Library – Sample Inventory (20 books with ID listed 1-20)
-           ID, Title and made-up ISBN:
-
-
-
-
-            7, "978-0000000007", "The Hobbit"
-            8, "978-0000000008", "Fahrenheit 451"
-            9, "978-0000000009", "Jane Eyre"
-            10, "978-0000000010", "Brave New World"
-            11, "978-0000000011", "The Lord of the Rings"
-            12, "978-0000000012", "Wuthering Heights"
-            13, "978-0000000013", "Crime and Punishment"
-            14, "978-0000000014", "The Odyssey"
-            15, "978-0000000015", "War and Peace"
-            16, "978-0000000016", "Animal Farm"
-            17, "978-0000000017", "Les Misérables"
-            18, "978-0000000018", "Dracula"
-            19, "978-0000000019", "The Iliad"
-            20, "978-0000000020", "The Picture of Dorian Gray"
-
-
-         */
     }
 }
