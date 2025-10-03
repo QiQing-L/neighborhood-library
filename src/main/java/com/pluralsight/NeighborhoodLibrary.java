@@ -4,10 +4,12 @@ import java.util.Scanner;
 
 public class NeighborhoodLibrary {
     private static Book[] allBooks = new Book[50];
-    Scanner inputs = new Scanner(System.in);
+    private static Scanner inputs = new Scanner(System.in);
     long numOfBooks = 20;
 
     public static void main(String[] args) {
+
+        //Create and initialize 20 Book objects and store in the allBooks array.
         allBooks[0] = new Book(1, "978-0000000001", "To Kill a Mockingbird",false,"");
         allBooks[1] = new Book(2, "978-0000000002", "1984",false,"");
         allBooks[2] = new Book(3, "978-0000000003", "The Great Gatsby",false,"");
@@ -29,9 +31,34 @@ public class NeighborhoodLibrary {
         allBooks[18] = new Book(19, "978-0000000019", "The Iliad",false,"");
         allBooks[19] = new Book(20, "978-0000000020", "The Picture of Dorian Gray",false,"");
 
+        //The Store Home Screen Display:
+        boolean isDone = false;
+
+        while(!isDone){
+
+            System.out.println("    Home Screen     ");
+            System.out.println("1. Show Available Books ");
+            System.out.println("2. Show Checked Out Books ");
+            System.out.println("3. Exit ");
+            System.out.println("What will you like to do? Enter the number (1-3) according to the menu above.");
+            int command = inputs.nextInt();
+            inputs.nextLine();
+
+
+
+
+
+
+
+
+
+        }
+
+
+
+
 /* Planning:
 Requirements:
-2. Add 20 books to the inventory under Books Array.
 
 4. The Store Home Screen Display list of options for users, if input is random default to exit:
     1. Show Available Books
@@ -65,4 +92,5 @@ Requirements:
     3. Exit - closes out of the application
  */
     }
+
 }
