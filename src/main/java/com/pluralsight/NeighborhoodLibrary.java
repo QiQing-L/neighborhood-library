@@ -150,15 +150,18 @@ public class NeighborhoodLibrary {
         System.out.println("Enter the ID of the book you want to check out. ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
+        boolean found = false;
         for (int i = 0; i < numOfBooks; i++) {
             if (id == allBooks[i].getId() && !allBooks[i].isCheckedOut()){
             allBooks[i].setCheckedOut(true);
             allBooks[i].setCheckedOutTo(name);
             numOfAvailableBook -= 1;
+            found = true;
             System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
-            }else {
-                System.out.println("Invalid id. Return to home screen.");
             }
+        }
+        if (!found){
+            System.out.println("Invalid id. Return to home screen.");
         }
         return numOfAvailableBook;
     }
