@@ -108,7 +108,9 @@ public class NeighborhoodLibrary {
                     System.out.println(allBooks[i]);
                     haveBooks = true;
 
-                    checkOutPrompt(scanner, numOfAvailableBook, i);
+                    if (numOfAvailableBook == i+1){
+                        checkOutPrompt(scanner, numOfAvailableBook, i);
+                    }
 
                 }
                 }
@@ -117,20 +119,6 @@ public class NeighborhoodLibrary {
                 }
     }
 
-    public static int checkOutBooks(Scanner scanner, int i, String name){
-        System.out.println("Enter the ID of the book you want to check out. ID: ");
-        int id = scanner.nextInt();
-        scanner.nextLine();
-        if (id == allBooks[i].getId()){
-            allBooks[i].setCheckedOut(true);
-            allBooks[i].setCheckedOutTo(name);
-            numOfAvailableBook -= 1;
-
-        }else {
-            System.out.println("Invalid id. Return to home screen.");
-        }
-        return numOfAvailableBook;
-    }
     public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook, int i){
         if (numOfAvailableBook > 0 ){
             System.out.println(" To select a book to check out enter 'Y'' \n" +
@@ -140,7 +128,7 @@ public class NeighborhoodLibrary {
                 case "y":
                     System.out.print("Please enter your name: ");
                     String name = scanner.nextLine().trim();
-                    checkOutBooks(scanner, i, name);
+                    checkOutBooks(scanner, name);
                     break;
 
                 case "x":
@@ -157,5 +145,21 @@ public class NeighborhoodLibrary {
 
 
 
+    }
+    public static int checkOutBooks(Scanner scanner, String name){
+        System.out.println("Enter the ID of the book you want to check out. ID: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+        for (int i = 0; i < numOfBooks; i++) {
+            if (id == allBooks[i].getId() && !allBooks[i].isCheckedOut()){
+            allBooks[i].setCheckedOut(true);
+            allBooks[i].setCheckedOutTo(name);
+            numOfAvailableBook -= 1;
+            System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
+            }else {
+                System.out.println("Invalid id. Return to home screen.");
+            }
+        }
+        return numOfAvailableBook;
     }
 }
