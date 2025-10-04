@@ -57,8 +57,16 @@ public class Book {
 
     @Override
     public String toString() {
-        return "ID: " + id + " ISBN:" + isbn + " Title:" + title + " | Checked out to: " + checkedOutTo;
+        return "ID: " + id + " ISBN: " + isbn + " Title: " + title + " | Checked out to: " + checkedOutTo;
     }
+
+//    public void checkedOut(String checkedOutTo, String name){
+//        isCheckedOut = false;
+//        if (!isCheckedOut){
+//            Book.getcheckedOutTo
+//
+//        }
+
     /*
     Methods
     - checkOut(name)
