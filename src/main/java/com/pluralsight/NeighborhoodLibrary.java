@@ -80,7 +80,7 @@ public class NeighborhoodLibrary {
 
             switch (command) {
                 case 1:
-                    showAvailableBooks();
+                    showAvailableBooks(inputs);
                     break;
                 case 2:
 
