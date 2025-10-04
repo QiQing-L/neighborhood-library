@@ -72,7 +72,7 @@ public class NeighborhoodLibrary {
 
         while(!isDone) {
 
-            System.out.println("==========      Home Screen     ==========");
+            System.out.println("\n==========      Home Screen     ==========\n");
             System.out.println("1. Show Available Books ");
             System.out.println("2. Show Checked Out Books ");
             System.out.println("3. Exit ");
@@ -101,7 +101,7 @@ public class NeighborhoodLibrary {
         }
     }
     public static void showAvailableBooks(Scanner scanner) {
-            System.out.println("Available Books:");
+            System.out.println("\nAvailable Books:\n");
             boolean haveBooks = false;
             for (int i = 0; i < numOfBooks; i++) {
                 if (!allBooks[i].isCheckedOut()) {
@@ -121,8 +121,8 @@ public class NeighborhoodLibrary {
 
     public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook, int i){
         if (numOfAvailableBook > 0 ){
-            System.out.println(" To select a book to check out enter 'Y'' \n" +
-                    "            To go back to the home screen enter 'X'");
+            System.out.println("\nTo select a book to check out enter 'Y'' \n" +
+                    "To go back to the home screen enter 'X'");
             String choice = scanner.nextLine().trim().toLowerCase();
             switch (choice) {
                 case "y":
