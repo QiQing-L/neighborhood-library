@@ -61,13 +61,6 @@ public class Book {
     }
 
 
-//    public void checkedOut(String checkedOutTo, String name){
-//        isCheckedOut = false;
-//        if (!isCheckedOut){
-//            Book.getcheckedOutTo
-//
-//        }
-
     /*
     Methods
     - checkOut(name)
