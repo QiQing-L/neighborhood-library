@@ -72,11 +72,11 @@ public class NeighborhoodLibrary {
 
         while(!isDone) {
 
-            System.out.println("    Home Screen     ");
+            System.out.println("==========      Home Screen     ==========");
             System.out.println("1. Show Available Books ");
             System.out.println("2. Show Checked Out Books ");
             System.out.println("3. Exit ");
-            System.out.println("What will you like to do? Enter the number (1-3) according to the menu above.");
+            System.out.println("What would you like to do? Enter a number (1-3) according to the menu above.");
             int command = inputs.nextInt();
             inputs.nextLine();
 
