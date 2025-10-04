@@ -105,7 +105,7 @@ public class NeighborhoodLibrary {
                 if (!allBooks[i].isCheckedOut()) {
                     System.out.println(allBooks[i]);
                     haveBooks = true;
-                    if (i == allBooks.length){
+                    if (i < allBooks.length){
                         System.out.println(" To select a book to check out enter 'Y'' \n" +
                                 "            To go back to the home screen enter 'X'");
                         String choice = scanner.nextLine().trim().toLowerCase();
@@ -114,12 +114,12 @@ public class NeighborhoodLibrary {
                                 System.out.print("Please enter your name: ");
                                 String userName = scanner.nextLine().trim();
                                 checkOutBooks(scanner);
-
-
                                 break;
+                                
                             case "x":
                                 System.out.println("Exit to home screen. ");
                                 break;
+                                
                             default:
                                 System.out.println("Invalid command. Return to home screen. ");
 
@@ -140,5 +140,11 @@ public class NeighborhoodLibrary {
         System.out.println("Enter the ID of the book you want to check out. ID: ");
 
 
+    }
+    public static int haveCheckOuts(){
+        for (Book allBook : allBooks) {
+            if (allBook.isCheckedOut())
+            
+        }
     }
 }
