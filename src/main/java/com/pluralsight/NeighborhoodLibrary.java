@@ -108,8 +108,7 @@ public class NeighborhoodLibrary {
                     System.out.println(allBooks[i]);
                     haveBooks = true;
 
-                    numOfAvailableBook;
-                    checkOutPrompt(scanner);
+                    checkOutPrompt(scanner, numOfAvailableBook, i);
 
                 }
                 }
@@ -118,18 +117,21 @@ public class NeighborhoodLibrary {
                 }
     }
 
-    public static int checkOutBooks(Scanner scanner){
+    public static int checkOutBooks(Scanner scanner, int i, String name){
         System.out.println("Enter the ID of the book you want to check out. ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
-        return numOfAvailableBook -= 1;
+        if (id == allBooks[i].getId()){
+            allBooks[i].setCheckedOut(true);
+            allBooks[i].setCheckedOutTo(name);
+            numOfAvailableBook -= 1;
 
-
-
-
-
+        }else {
+            System.out.println("Invalid id. Return to home screen.");
+        }
+        return numOfAvailableBook;
     }
-    public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook){
+    public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook, int i){
         if (numOfAvailableBook > 0 ){
             System.out.println(" To select a book to check out enter 'Y'' \n" +
                     "            To go back to the home screen enter 'X'");
@@ -137,8 +139,8 @@ public class NeighborhoodLibrary {
             switch (choice) {
                 case "y":
                     System.out.print("Please enter your name: ");
-                    String userName = scanner.nextLine().trim();
-                    checkOutBooks(scanner);
+                    String name = scanner.nextLine().trim();
+                    checkOutBooks(scanner, i, name);
                     break;
 
                 case "x":
