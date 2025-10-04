@@ -60,6 +60,7 @@ public class Book {
         return "ID: " + id + " ISBN: " + isbn + " Title: " + title + " | Checked out to: " + checkedOutTo;
     }
 
+
 //    public void checkedOut(String checkedOutTo, String name){
 //        isCheckedOut = false;
 //        if (!isCheckedOut){
