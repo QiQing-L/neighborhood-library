@@ -82,10 +82,7 @@ public class NeighborhoodLibrary {
                 1.2 check out the book:
                         call the methods with getters from Book class:
                             checkOut(name)
-                       Methods
-                       - checkOut(name)
-                         1. checkedOutTo variable should be set to the name
-                         2. isCheckedOut variable should be set to true
+
      */
     public static void showAvailableBooks(Scanner scanner) {
         System.out.println("\nAvailable Books:\n");
@@ -134,8 +131,7 @@ public class NeighborhoodLibrary {
         boolean found = false;
         for (int i = 0; i < numOfBooks; i++) {
             if (id == allBooks[i].getId() && !allBooks[i].isCheckedOut()){
-                allBooks[i].setCheckedOut(true);
-                allBooks[i].setCheckedOutTo(name);
+                allBooks[i].checkOut(name);
 
                 found = true;
                 System.out.println("Hi " + name + ", you have successfully checked out " + allBooks[i].getTitle() + ".");
@@ -160,10 +156,6 @@ public class NeighborhoodLibrary {
     Prompt the user for the ID of the book they want to check in.
     Check in the book with the specified id
     checkIn()
-    - checkIn()
-       1.  checkedOutTo variable should be set to ""
-       2. isCheckedOut variable should be set to false
-       3. Check in the book with the specified id
 
     Go back to the home screen
 
@@ -214,8 +206,7 @@ public class NeighborhoodLibrary {
         boolean found = false;
         for (int i = 0; i < numOfBooks; i++) {
             if (id == allBooks[i].getId() && allBooks[i].isCheckedOut()){
-                allBooks[i].setCheckedOut(false);
-                allBooks[i].setCheckedOutTo("");
+                allBooks[i].checkIn();
 
                 found = true;
                 System.out.println("Thank you! You have successfully checked in " + allBooks[i].getTitle() + ".");
