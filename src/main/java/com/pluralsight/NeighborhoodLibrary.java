@@ -182,22 +182,22 @@ public class NeighborhoodLibrary {
     public static void showCheckedOutBooks(Scanner scanner) {
         System.out.println("\nChecked Out Books:\n");
         boolean haveBooks = false;
-        for (int i = 0; i < checkOutNum; i++) {
+        for (int i = 0; i < numOfBooks; i++) {
             if (allBooks[i].isCheckedOut()) {
                 System.out.println(allBooks[i].toStringWName());
                 haveBooks = true;
-
-                if (checkOutNum == i+1){
-                    checkInPrompt(scanner, numOfAvailableBook, i);
-                }
             }
         }
+        if (haveBooks){
+            checkInPrompt(scanner, checkOutNum);
+        }
+
         if (!haveBooks) {
             System.out.println("No books are currently checked out.");
         }
     }
-    public static void checkInPrompt(Scanner scanner, int numOfAvailableBook, int i){
-        if (numOfAvailableBook > 0 ){
+    public static void checkInPrompt(Scanner scanner, int checkOutNum){
+        if (checkOutNum > 0 ){
             System.out.println("\nTo select a book to check in enter 'C'' \n" +
                     "To go back to the home screen enter 'X'");
             String choice = scanner.nextLine().trim().toLowerCase();
@@ -223,7 +223,7 @@ public class NeighborhoodLibrary {
         int id = scanner.nextInt();
         scanner.nextLine();
         boolean found = false;
-        for (int i = 0; i < checkOutNum; i++) {
+        for (int i = 0; i < numOfBooks; i++) {
             if (id == allBooks[i].getId() && allBooks[i].isCheckedOut()){
                 allBooks[i].setCheckedOut(false);
                 allBooks[i].setCheckedOutTo("");
