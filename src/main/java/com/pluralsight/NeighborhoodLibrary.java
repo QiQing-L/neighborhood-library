@@ -142,7 +142,7 @@ public class NeighborhoodLibrary {
             }
         }
         if (!found){
-            System.out.println("Invalid id. Return to home screen.");
+            System.out.println("Invalid ID. Return to home screen.");
         }
 
     }
@@ -222,7 +222,7 @@ public class NeighborhoodLibrary {
             }
         }
         if (!found){
-            System.out.println("Invalid id. Return to home screen.");
+            System.out.println("Invalid ID. Return to home screen.");
         }
     }
 }
