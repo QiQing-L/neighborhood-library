@@ -3,39 +3,7 @@ package com.pluralsight;
 import java.util.Locale;
 import java.util.Scanner;
 
-/* Planning:
-Requirements:
 
-4. The Store Home Screen Display list of options for users, if input is random default to exit:
-    1. Show Available Books
-        1. Displays all books in Books Array with isCheckedOut false:
-            with Id, ISBN and Title of the book.
-
-        2. Prompt the user to either select a book to check out,
-           or exit to go back to the home screen
-
-           1.1 add switch case: prompt for String selection, with default to reenter if input is random.
-                1.1 If the user wants to check out a book, prompt them for their name.
-                        prompt name, use scanner , add trim(),
-                1.2 check out the book:
-                        call the methods with getters from Book class:
-                            checkOut(name)
-    2. Show Checked Out Books
-        1. Displays all books in Books Array with isCheckedOut true :
-            with Id, ISBN, Title of the book and Name of person with the checked out book.
-        2.Prompt the user to either select a book to check in,
-           or exit to go back to the home screen
-            1.1 add switch case: prompt for String selection, with default to reenter if input is random:
-                C - to Check In a book
-                X - to go back to the home screen
-            1.2 Check In a book:
-            Prompt the user for the ID of the book they want to check in.
-                Check in the book with the specified id
-                call the methods with getters from Book class:
-                    checkIn()
-                Go back to the home screen
-
- */
 public class NeighborhoodLibrary {
     private static Book[] allBooks = new Book[50];
     private static Scanner inputs = new Scanner(System.in);
@@ -46,7 +14,7 @@ public class NeighborhoodLibrary {
 
     public static void main(String[] args) {
 
-        //Create and initialize 20 Book objects and store in the allBooks array.
+        // 20 Books in the allBooks array:
         allBooks[0] = new Book(1, "978-0000000001", "To Kill a Mockingbird",false,"");
         allBooks[1] = new Book(2, "978-0000000002", "1984",false,"");
         allBooks[2] = new Book(3, "978-0000000003", "The Great Gatsby",false,"");
@@ -85,9 +53,11 @@ public class NeighborhoodLibrary {
                 case 1:
                     showAvailableBooks(inputs);
                     break;
-                case 2:
 
+                case 2:
+                    showCheckedOutBooks(inputs);
                     break;
+
                 case 3:
                     System.out.println("Have a nice day! goodbye! ");
                     isDone = true;
@@ -101,6 +71,22 @@ public class NeighborhoodLibrary {
 
         }
     }
+
+    /*
+    1. Show Available Books
+        1. Displays all books in Books Array with isCheckedOut false:
+            with Id, ISBN and Title of the book.
+
+        2. Prompt the user to either select a book to check out,
+           or exit to go back to the home screen
+
+           1.1 add switch case: prompt for String selection, with default to reenter if input is random.
+                1.1 If the user wants to check out a book, prompt them for their name.
+                        prompt name, use scanner , add trim(),
+                1.2 check out the book:
+                        call the methods with getters from Book class:
+                            checkOut(name)
+     */
     public static void showAvailableBooks(Scanner scanner) {
             System.out.println("\nAvailable Books:\n");
             boolean haveBooks = false;
@@ -118,7 +104,6 @@ public class NeighborhoodLibrary {
                     System.out.println("No books are available. Please come back later.");
                 }
     }
-
     public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook, int i){
         if (numOfAvailableBook > 0 ){
             System.out.println("\nTo select a book to check out enter 'Y'' \n" +
@@ -128,7 +113,7 @@ public class NeighborhoodLibrary {
                 case "y":
                     System.out.print("Please enter your name: ");
                     String name = scanner.nextLine().trim();
-                    checkOutBooks(scanner, name);
+                    checkOut(scanner, name);
                     break;
 
                 case "x":
@@ -146,7 +131,7 @@ public class NeighborhoodLibrary {
 
 
     }
-    public static int checkOutBooks(Scanner scanner, String name){
+    public static int checkOut(Scanner scanner, String name){
         System.out.println("Enter the ID of the book you want to check out. ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
@@ -159,6 +144,84 @@ public class NeighborhoodLibrary {
 
             found = true;
             System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
+            }
+        }
+        if (!found){
+            System.out.println("Invalid id. Return to home screen.");
+        }
+        return numOfAvailableBook;
+    }
+
+
+/* 2. Show Checked Out Books
+        1. Displays all books in Books Array with isCheckedOut true :
+    with Id, ISBN, Title of the book and Name of person with the checked out book.
+            2.Prompt the user to either select a book to check in,
+    or exit to go back to the home screen
+            1.1 add switch case: prompt for String selection, with default to reenter if input is random:
+    C - to Check In a book
+    X - to go back to the home screen
+            1.2 Check In a book:
+    Prompt the user for the ID of the book they want to check in.
+    Check in the book with the specified id
+    call the methods with getters from Book class:
+    checkIn()
+    Go back to the home screen
+
+ */
+
+    public static void showCheckedOutBooks(Scanner scanner) {
+        System.out.println("\nChecked Out Books:\n");
+        boolean haveBooks = false;
+        for (int i = 0; i < checkOutNum; i++) {
+            if (allBooks[i].isCheckedOut()) {
+                System.out.println(allBooks[i].toStringWName());
+                haveBooks = true;
+
+                if (checkOutNum == i+1){
+                    checkInPrompt(scanner, numOfAvailableBook, i);
+                }
+            }
+        }
+        if (!haveBooks) {
+            System.out.println("No books are currently checked out.");
+        }
+    }
+    public static void checkInPrompt(Scanner scanner, int numOfAvailableBook, int i){
+        if (numOfAvailableBook > 0 ){
+            System.out.println("\nTo select a book to check in enter 'C'' \n" +
+                    "To go back to the home screen enter 'X'");
+            String choice = scanner.nextLine().trim().toLowerCase();
+            switch (choice) {
+                case "c":
+                    checkIn(scanner);
+                    break;
+
+                case "x":
+                    System.out.println("Exit to home screen. ");
+                    break;
+
+                default:
+                    System.out.println("Invalid command. Return to home screen. ");
+                    break;
+
+            }
+        }
+
+    }
+    public static int checkIn(Scanner scanner){
+        System.out.print("Enter the ID of the book you want to check in. ID: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+        boolean found = false;
+        for (int i = 0; i < checkOutNum; i++) {
+            if (id == allBooks[i].getId() && allBooks[i].isCheckedOut()){
+                allBooks[i].setCheckedOut(false);
+                allBooks[i].setCheckedOutTo("");
+                numOfAvailableBook += 1;
+
+                found = true;
+                System.out.println("Thank you! You have successfully checked in " + allBooks[i].getTitle() + ".");
             }
         }
         if (!found){
