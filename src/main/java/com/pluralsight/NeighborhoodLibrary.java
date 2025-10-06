@@ -63,27 +63,12 @@ public class NeighborhoodLibrary {
                     System.out.println("Invalid command. Please only enter a number according to the menu.");
                     break;
             }
-
-
         }
     }
 
-    /*
-    1. Show Available Books
-        1. Displays all books in Books Array with isCheckedOut false:
-            with Id, ISBN and Title of the book.
 
-        2. Prompt the user to either select a book to check out,
-           or exit to go back to the home screen
 
-           1.1 add switch case: prompt for String selection, with default to reenter if input is random.
-                1.1 If the user wants to check out a book, prompt them for their name.
-                        prompt name, use scanner , add trim(),
-                1.2 check out the book:
-                        call the methods with getters from Book class:
-                            checkOut(name)
-
-     */
+    //Show Available Books:
     public static void showAvailableBooks(Scanner scanner) {
         System.out.println("\nAvailable Books:\n");
         boolean haveBooks = false;
@@ -93,11 +78,9 @@ public class NeighborhoodLibrary {
                     haveBooks = true;
             }
         }
-
         if (haveBooks){
             checkOutPrompt(scanner);
         }
-
         if (!haveBooks) {
             System.out.println("No books are available. Please come back later.");
         }
@@ -120,9 +103,7 @@ public class NeighborhoodLibrary {
             default:
                 System.out.println("Invalid command. Return to home screen. ");
                 break;
-
         }
-
     }
     public static void checkOut(Scanner scanner, String name){
         System.out.println("Enter the ID of the book you want to check out. ID: ");
@@ -144,23 +125,7 @@ public class NeighborhoodLibrary {
     }
 
 
-/* 2. Show Checked Out Books
-        1. Displays all books in Books Array with isCheckedOut true :
-    with Id, ISBN, Title of the book and Name of person with the checked out book.
-            2.Prompt the user to either select a book to check in,
-    or exit to go back to the home screen
-            1.1 add switch case: prompt for String selection, with default to reenter if input is random:
-    C - to Check In a book
-    X - to go back to the home screen
-            1.2 Check In a book:
-    Prompt the user for the ID of the book they want to check in.
-    Check in the book with the specified id
-    checkIn()
-
-    Go back to the home screen
-
- */
-
+//Show Checked Out Books:
     public static void showCheckedOutBooks(Scanner scanner) {
         System.out.println("\nChecked Out Books:\n");
         boolean haveBooks = false;
@@ -173,7 +138,6 @@ public class NeighborhoodLibrary {
         if (haveBooks){
             checkInPrompt(scanner);
         }
-
         if (!haveBooks) {
             System.out.println("No books are currently checked out.");
         }
@@ -194,10 +158,7 @@ public class NeighborhoodLibrary {
             default:
                 System.out.println("Invalid command. Return to home screen. ");
                 break;
-
         }
-
-
     }
     public static void checkIn(Scanner scanner){
         System.out.print("Enter the ID of the book you want to check in. ID: ");
