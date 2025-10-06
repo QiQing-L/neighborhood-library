@@ -39,9 +39,10 @@ Requirements:
 public class NeighborhoodLibrary {
     private static Book[] allBooks = new Book[50];
     private static Scanner inputs = new Scanner(System.in);
-    private static long numOfBooks = 20;
-    private static int checkOutNum = numOfBooks - numOfAvailableBook;
+    private static int numOfBooks = 20;
     private static int numOfAvailableBook = 20;
+    private static int checkOutNum = numOfBooks - numOfAvailableBook;
+
 
     public static void main(String[] args) {
 
