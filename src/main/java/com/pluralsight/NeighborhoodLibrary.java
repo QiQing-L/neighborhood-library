@@ -86,25 +86,30 @@ public class NeighborhoodLibrary {
                 1.2 check out the book:
                         call the methods with getters from Book class:
                             checkOut(name)
+                       Methods
+                       - checkOut(name)
+                         1. checkedOutTo variable should be set to the name
+                         2. isCheckedOut variable should be set to true
      */
     public static void showAvailableBooks(Scanner scanner) {
-            System.out.println("\nAvailable Books:\n");
-            boolean haveBooks = false;
-            for (int i = 0; i < numOfAvailableBook; i++) {
-                if (!allBooks[i].isCheckedOut()) {
+        System.out.println("\nAvailable Books:\n");
+        boolean haveBooks = false;
+        for (int i = 0; i < numOfBooks; i++) {
+            if (!allBooks[i].isCheckedOut()) {
                     System.out.println(allBooks[i]);
                     haveBooks = true;
+            }
+        }
 
-                    if (numOfAvailableBook == i+1){
-                        checkOutPrompt(scanner, numOfAvailableBook, i);
-                    }
-                }
-                }
-                if (!haveBooks) {
-                    System.out.println("No books are available. Please come back later.");
-                }
+        if (haveBooks){
+            checkOutPrompt(scanner, numOfAvailableBook);
+        }
+
+        if (!haveBooks) {
+            System.out.println("No books are available. Please come back later.");
+        }
     }
-    public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook, int i){
+    public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook){
         if (numOfAvailableBook > 0 ){
             System.out.println("\nTo select a book to check out enter 'Y'' \n" +
                     "To go back to the home screen enter 'X'");
@@ -138,12 +143,12 @@ public class NeighborhoodLibrary {
         boolean found = false;
         for (int i = 0; i < numOfBooks; i++) {
             if (id == allBooks[i].getId() && !allBooks[i].isCheckedOut()){
-            allBooks[i].setCheckedOut(true);
-            allBooks[i].setCheckedOutTo(name);
-            numOfAvailableBook -= 1;
+                allBooks[i].setCheckedOut(true);
+                allBooks[i].setCheckedOutTo(name);
+                numOfAvailableBook -= 1;
 
-            found = true;
-            System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
+                found = true;
+                System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
             }
         }
         if (!found){
@@ -164,8 +169,12 @@ public class NeighborhoodLibrary {
             1.2 Check In a book:
     Prompt the user for the ID of the book they want to check in.
     Check in the book with the specified id
-    call the methods with getters from Book class:
     checkIn()
+    - checkIn()
+       1.  checkedOutTo variable should be set to ""
+       2. isCheckedOut variable should be set to false
+       3. Check in the book with the specified id
+
     Go back to the home screen
 
  */

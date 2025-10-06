@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import java.util.Scanner;
+
 public class Book {
     private int id;
     private String isbn;
@@ -66,15 +68,9 @@ public class Book {
 
 
     /*
-    Methods
-    - checkOut(name)
-     1. checkedOutTo variable should be set to the name
-     2. isCheckedOut variable should be set to true
 
-    - checkIn()
-       1.  checkedOutTo variable should be set to ""
-       2. isCheckedOut variable should be set to false
-       3. Check in the book with the specified id
+
+
 
      */
 
