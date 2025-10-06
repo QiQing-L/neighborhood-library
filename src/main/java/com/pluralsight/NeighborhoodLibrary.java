@@ -1,6 +1,5 @@
 package com.pluralsight;
 
-import java.util.Locale;
 import java.util.Scanner;
 
 
@@ -8,8 +7,6 @@ public class NeighborhoodLibrary {
     private static Book[] allBooks = new Book[50];
     private static Scanner inputs = new Scanner(System.in);
     private static int numOfBooks = 20;
-    //private static int numOfAvailableBook = 20;
-    //private static int checkOutNum = numOfBooks - numOfAvailableBook;
 
 
     public static void main(String[] args) {
@@ -46,19 +43,18 @@ public class NeighborhoodLibrary {
             System.out.println("2. Show Checked Out Books ");
             System.out.println("3. Exit ");
             System.out.println("What would you like to do? Enter a number (1-3) according to the menu above.");
-            int command = inputs.nextInt();
-            inputs.nextLine();
+            String command = inputs.nextLine().trim().toLowerCase();
 
             switch (command) {
-                case 1:
+                case "1":
                     showAvailableBooks(inputs);
                     break;
 
-                case 2:
+                case "2":
                     showCheckedOutBooks(inputs);
                     break;
 
-                case 3:
+                case "3":
                     System.out.println("Have a nice day! goodbye! ");
                     isDone = true;
                     break;
@@ -140,16 +136,15 @@ public class NeighborhoodLibrary {
             if (id == allBooks[i].getId() && !allBooks[i].isCheckedOut()){
                 allBooks[i].setCheckedOut(true);
                 allBooks[i].setCheckedOutTo(name);
-                //numOfAvailableBook -= 1;
 
                 found = true;
-                System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
+                System.out.println("Hi " + name + ", you have successfully checked out " + allBooks[i].getTitle() + ".");
             }
         }
         if (!found){
             System.out.println("Invalid id. Return to home screen.");
         }
-      //  return numOfAvailableBook;
+
     }
 
 
@@ -221,7 +216,6 @@ public class NeighborhoodLibrary {
             if (id == allBooks[i].getId() && allBooks[i].isCheckedOut()){
                 allBooks[i].setCheckedOut(false);
                 allBooks[i].setCheckedOutTo("");
-                //numOfAvailableBook += 1;
 
                 found = true;
                 System.out.println("Thank you! You have successfully checked in " + allBooks[i].getTitle() + ".");
@@ -230,6 +224,5 @@ public class NeighborhoodLibrary {
         if (!found){
             System.out.println("Invalid id. Return to home screen.");
         }
-        //return numOfAvailableBook;
     }
 }
