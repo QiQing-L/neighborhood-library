@@ -8,8 +8,8 @@ public class NeighborhoodLibrary {
     private static Book[] allBooks = new Book[50];
     private static Scanner inputs = new Scanner(System.in);
     private static int numOfBooks = 20;
-    private static int numOfAvailableBook = 20;
-    private static int checkOutNum = numOfBooks - numOfAvailableBook;
+    //private static int numOfAvailableBook = 20;
+    //private static int checkOutNum = numOfBooks - numOfAvailableBook;
 
 
     public static void main(String[] args) {
@@ -102,41 +102,36 @@ public class NeighborhoodLibrary {
         }
 
         if (haveBooks){
-            checkOutPrompt(scanner, numOfAvailableBook);
+            checkOutPrompt(scanner);
         }
 
         if (!haveBooks) {
             System.out.println("No books are available. Please come back later.");
         }
     }
-    public static void checkOutPrompt(Scanner scanner, int numOfAvailableBook){
-        if (numOfAvailableBook > 0 ){
-            System.out.println("\nTo select a book to check out enter 'Y'' \n" +
-                    "To go back to the home screen enter 'X'");
-            String choice = scanner.nextLine().trim().toLowerCase();
-            switch (choice) {
-                case "y":
-                    System.out.print("Please enter your name: ");
-                    String name = scanner.nextLine().trim();
-                    checkOut(scanner, name);
-                    break;
+    public static void checkOutPrompt(Scanner scanner){
+        System.out.println("\nTo select a book to check out enter 'Y'' \n" +
+                "To go back to the home screen enter 'X'");
+        String choice = scanner.nextLine().trim().toLowerCase();
+        switch (choice) {
+            case "y":
+                System.out.print("Please enter your name: ");
+                String name = scanner.nextLine().trim();
+                checkOut(scanner, name);
+                break;
 
-                case "x":
-                    System.out.println("Exit to home screen. ");
-                    break;
+            case "x":
+                System.out.println("Exit to home screen. ");
+                break;
 
-                default:
-                    System.out.println("Invalid command. Return to home screen. ");
-                    break;
+            default:
+                System.out.println("Invalid command. Return to home screen. ");
+                break;
 
-            }
         }
 
-
-
-
     }
-    public static int checkOut(Scanner scanner, String name){
+    public static void checkOut(Scanner scanner, String name){
         System.out.println("Enter the ID of the book you want to check out. ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
@@ -145,7 +140,7 @@ public class NeighborhoodLibrary {
             if (id == allBooks[i].getId() && !allBooks[i].isCheckedOut()){
                 allBooks[i].setCheckedOut(true);
                 allBooks[i].setCheckedOutTo(name);
-                numOfAvailableBook -= 1;
+                //numOfAvailableBook -= 1;
 
                 found = true;
                 System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
@@ -154,7 +149,7 @@ public class NeighborhoodLibrary {
         if (!found){
             System.out.println("Invalid id. Return to home screen.");
         }
-        return numOfAvailableBook;
+      //  return numOfAvailableBook;
     }
 
 
@@ -189,36 +184,35 @@ public class NeighborhoodLibrary {
             }
         }
         if (haveBooks){
-            checkInPrompt(scanner, checkOutNum);
+            checkInPrompt(scanner);
         }
 
         if (!haveBooks) {
             System.out.println("No books are currently checked out.");
         }
     }
-    public static void checkInPrompt(Scanner scanner, int checkOutNum){
-        if (checkOutNum > 0 ){
-            System.out.println("\nTo select a book to check in enter 'C'' \n" +
-                    "To go back to the home screen enter 'X'");
-            String choice = scanner.nextLine().trim().toLowerCase();
-            switch (choice) {
-                case "c":
-                    checkIn(scanner);
-                    break;
+    public static void checkInPrompt(Scanner scanner){
+        System.out.println("\nTo select a book to check in enter 'C'' \n" +
+                "To go back to the home screen enter 'X'");
+        String choice = scanner.nextLine().trim().toLowerCase();
+        switch (choice) {
+            case "c":
+                checkIn(scanner);
+                break;
 
-                case "x":
-                    System.out.println("Exit to home screen. ");
-                    break;
+            case "x":
+                System.out.println("Exit to home screen. ");
+                break;
 
-                default:
-                    System.out.println("Invalid command. Return to home screen. ");
-                    break;
+            default:
+                System.out.println("Invalid command. Return to home screen. ");
+                break;
 
-            }
         }
 
+
     }
-    public static int checkIn(Scanner scanner){
+    public static void checkIn(Scanner scanner){
         System.out.print("Enter the ID of the book you want to check in. ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
@@ -227,7 +221,7 @@ public class NeighborhoodLibrary {
             if (id == allBooks[i].getId() && allBooks[i].isCheckedOut()){
                 allBooks[i].setCheckedOut(false);
                 allBooks[i].setCheckedOutTo("");
-                numOfAvailableBook += 1;
+                //numOfAvailableBook += 1;
 
                 found = true;
                 System.out.println("Thank you! You have successfully checked in " + allBooks[i].getTitle() + ".");
@@ -236,6 +230,6 @@ public class NeighborhoodLibrary {
         if (!found){
             System.out.println("Invalid id. Return to home screen.");
         }
-        return numOfAvailableBook;
+        //return numOfAvailableBook;
     }
 }
