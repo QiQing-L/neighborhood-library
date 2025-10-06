@@ -40,7 +40,7 @@ public class NeighborhoodLibrary {
     private static Book[] allBooks = new Book[50];
     private static Scanner inputs = new Scanner(System.in);
     private static long numOfBooks = 20;
-    private static int checkOutNum = 0;
+    private static int checkOutNum = numOfBooks - numOfAvailableBook;
     private static int numOfAvailableBook = 20;
 
     public static void main(String[] args) {
@@ -93,7 +93,7 @@ public class NeighborhoodLibrary {
                     break;
 
                 default:
-                    System.out.println("Invalid command. Please only enter number according to the menu.");
+                    System.out.println("Invalid command. Please only enter a number according to the menu.");
                     break;
             }
 
@@ -103,7 +103,7 @@ public class NeighborhoodLibrary {
     public static void showAvailableBooks(Scanner scanner) {
             System.out.println("\nAvailable Books:\n");
             boolean haveBooks = false;
-            for (int i = 0; i < numOfBooks; i++) {
+            for (int i = 0; i < numOfAvailableBook; i++) {
                 if (!allBooks[i].isCheckedOut()) {
                     System.out.println(allBooks[i]);
                     haveBooks = true;
@@ -111,7 +111,6 @@ public class NeighborhoodLibrary {
                     if (numOfAvailableBook == i+1){
                         checkOutPrompt(scanner, numOfAvailableBook, i);
                     }
-
                 }
                 }
                 if (!haveBooks) {
@@ -156,6 +155,7 @@ public class NeighborhoodLibrary {
             allBooks[i].setCheckedOut(true);
             allBooks[i].setCheckedOutTo(name);
             numOfAvailableBook -= 1;
+
             found = true;
             System.out.println("Hi " + name + ", You have successfully checked out " + allBooks[i].getTitle() + ".");
             }

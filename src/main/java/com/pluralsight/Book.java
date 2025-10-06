@@ -57,6 +57,10 @@ public class Book {
 
     @Override
     public String toString() {
+        return "ID: " + id + " ISBN: " + isbn + " Title: " + title;
+    }
+
+    public String toStringWName() {
         return "ID: " + id + " ISBN: " + isbn + " Title: " + title + " | Checked out to: " + checkedOutTo;
     }
 
